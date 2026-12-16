@@ -185,7 +185,19 @@ fn main() -> eframe::Result<()> {
 
 #[cfg(test)]
 mod tests {
-
+    #[test]
+    fn fader_handle_stays_visible_at_both_extremes() {
+        use crate::ui::widgets::fader_track_geometry;
+        for height in [36.0, 64.0, 100.0, 200.0, 600.0] {
+            let (cap, top, travel) = fader_track_geometry(height);
+            assert!(travel > 0.0);
+            for norm in [0.0, 0.25, 0.5, 0.75, 1.0] {
+                let center = top + travel * (1.0 - norm);
+                assert!(center - cap * 0.5 >= 2.0);
+                assert!(center + cap * 0.5 <= height - 2.0);
+            }
+        }
+    }
 
     fn confirm_test_link(link: &mut crate::protocol::HardwareLink, tx: &std::sync::mpsc::Sender<crate::protocol::NetEvent>) {
         tx.send(crate::protocol::NetEvent::DeviceDiscovered(crate::protocol::DiscoveredDevice {
