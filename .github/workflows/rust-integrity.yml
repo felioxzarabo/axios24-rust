@@ -1,5 +1,6 @@
 name: Rust integrity checks
 on:
+  workflow_dispatch:
   push:
     branches: ['contrib/**']
   pull_request:
